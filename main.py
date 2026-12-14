@@ -11,7 +11,7 @@ from pathlib import Path
 OPENING = "Running 10 minutes late:"
 ALARM_BEAT = "my alarm did its job,"
 SNOOZE_BEAT = "my snooze button did overtime,"
-CLOSING = "and now I'm negotiating with traffic."
+CLOSING = "and now I'm negotiating with traffic like it owes me a favor."
 
 EXCUSE = " ".join([OPENING, ALARM_BEAT, SNOOZE_BEAT, CLOSING])
 

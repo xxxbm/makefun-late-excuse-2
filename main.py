@@ -1,23 +1,43 @@
-"""One-line excuse for being late. Writes /output/entry.txt."""
+"""Late-excuse entry: the snooze button did overtime.
+
+The brief asks for one short excuse a real person could send to a
+boss, teacher, friend or partner while running behind. This program
+assembles that single line from its three beats -- the alarm, the
+snooze button, and the traffic negotiation -- checks it stays one
+line, and writes it where the harness reads it.
+"""
 from pathlib import Path
 
-LINE = (
-    "Running 10 minutes late: my alarm did its job, my snooze button "
-    "did overtime, and now I'm negotiating with traffic."
-)
+OPENING = "Running 10 minutes late:"
+ALARM_BEAT = "my alarm did its job,"
+SNOOZE_BEAT = "my snooze button did overtime,"
+CLOSING = "and now I'm negotiating with traffic."
+
+EXCUSE = " ".join([OPENING, ALARM_BEAT, SNOOZE_BEAT, CLOSING])
 
 
-def main() -> None:
-    assert len(LINE) <= 200, len(LINE)
-    for target in (Path("/output/entry.txt"), Path("output/entry.txt")):
+def validate(text: str) -> None:
+    if "\n" in text:
+        raise ValueError("excuse must stay on one line")
+    if len(text) > 200:
+        raise ValueError("excuse is too long to send")
+    if "late" not in text:
+        raise ValueError("excuse forgot to admit being late")
+
+
+def emit(text: str) -> Path:
+    destinations = [Path("/output/entry.txt"), Path("output/entry.txt")]
+    for destination in destinations:
         try:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(LINE + "\n", encoding="utf-8")
-            break
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_text(text + "\n", encoding="utf-8")
+            return destination
         except OSError:
             continue
-    print(LINE)
+    raise OSError("no writable output destination")
 
 
 if __name__ == "__main__":
-    main()
+    validate(EXCUSE)
+    emit(EXCUSE)
+    print(EXCUSE)
